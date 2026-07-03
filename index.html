@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHANGE TechLab | Rural Intelligence & GIS Solutions</title>
+<meta name="description" content="AI-powered rural development tools — Carbon Credits, GIS Mapping, SHG Analytics, FPO Business Planning for Uttarakhand">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --green:#1a5c2a;--green2:#2d8a45;--green3:#52c46a;
+  --amber:#e65100;--blue:#0d47a1;
+  --bg:#f8faf8;--card:#fff;--border:#e0ece0;
+  --text:#1a2e1a;--muted:#5a7a5a;
+}
+body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{text-decoration:none;color:inherit}
+
+/* NAV */
+nav{background:var(--green);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.nav-brand{display:flex;align-items:center;gap:10px;color:#fff}
+.nav-logo{width:36px;height:36px;background:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center}
+.nav-logo svg{width:24px;height:24px}
+.nav-title{font-size:16px;font-weight:600}
+.nav-sub{font-size:11px;opacity:0.8}
+.nav-links{display:flex;gap:20px}
+.nav-links a{color:#fff;opacity:0.85;font-size:13px;transition:opacity .2s}
+.nav-links a:hover{opacity:1}
+@media(max-width:600px){.nav-links{display:none}}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#0d3b1a,#1a5c2a,#2d8a45);color:#fff;padding:60px 24px 50px;text-align:center}
+.hero-badge{display:inline-block;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);border-radius:20px;padding:4px 14px;font-size:12px;margin-bottom:16px}
+.hero h1{font-size:clamp(24px,4vw,42px);font-weight:700;margin-bottom:12px;line-height:1.2}
+.hero p{font-size:clamp(14px,2vw,18px);opacity:0.85;max-width:640px;margin:0 auto 28px}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:#fff;color:var(--green);padding:11px 24px;border-radius:8px;font-size:14px;font-weight:600;transition:transform .2s}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-secondary{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,0.6);padding:11px 24px;border-radius:8px;font-size:14px;font-weight:600}
+.hero-stats{display:flex;gap:32px;justify-content:center;margin-top:36px;flex-wrap:wrap}
+.stat{text-align:center}
+.stat-num{font-size:28px;font-weight:700}
+.stat-label{font-size:12px;opacity:0.75;margin-top:2px}
+
+/* SECTIONS */
+.section{padding:48px 24px;max-width:1100px;margin:0 auto}
+.section-title{font-size:22px;font-weight:600;color:var(--green);margin-bottom:6px}
+.section-sub{font-size:14px;color:var(--muted);margin-bottom:28px}
+
+/* CARDS GRID */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;transition:box-shadow .2s,transform .2s;cursor:pointer}
+.card:hover{box-shadow:0 4px 20px rgba(26,92,42,0.12);transform:translateY(-2px)}
+.card-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:14px}
+.card-title{font-size:15px;font-weight:600;margin-bottom:6px}
+.card-desc{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:14px}
+.card-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tag{font-size:10px;font-weight:500;padding:2px 8px;border-radius:10px;background:#e8f5e9;color:#1a5c2a}
+.tag.blue{background:#e3f2fd;color:#0d47a1}
+.tag.amber{background:#fff3e0;color:#e65100}
+.card-link{font-size:12px;font-weight:600;color:var(--green2);display:flex;align-items:center;gap:4px}
+.card-link::after{content:'→'}
+.live-badge{display:inline-block;background:#e8f5e9;color:#1a5c2a;font-size:10px;font-weight:600;padding:2px 8px;border-radius:10px;float:right}
+
+/* KAGGLE SECTION */
+.kaggle-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.nb-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;display:flex;gap:12px;align-items:flex-start;transition:box-shadow .2s}
+.nb-card:hover{box-shadow:0 2px 12px rgba(0,0,0,0.08)}
+.nb-num{width:32px;height:32px;border-radius:8px;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex-shrink:0}
+.nb-title{font-size:13px;font-weight:600;margin-bottom:4px}
+.nb-desc{font-size:11px;color:var(--muted)}
+
+/* SERVICES */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.svc{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center}
+.svc-icon{font-size:28px;margin-bottom:8px}
+.svc-title{font-size:13px;font-weight:600;margin-bottom:4px}
+.svc-price{font-size:12px;color:var(--amber);font-weight:600}
+
+/* CONTACT */
+.contact-box{background:linear-gradient(135deg,#1a5c2a,#2d8a45);color:#fff;border-radius:16px;padding:40px;text-align:center}
+.contact-box h2{font-size:24px;font-weight:700;margin-bottom:8px}
+.contact-box p{opacity:0.85;margin-bottom:24px;font-size:15px}
+.contact-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.contact-btn{background:#fff;color:var(--green);padding:10px 22px;border-radius:8px;font-size:14px;font-weight:600}
+.contact-btn.wa{background:#25d366;color:#fff}
+
+/* FOOTER */
+footer{background:#0d3b1a;color:#fff;padding:32px 24px;text-align:center}
+footer p{opacity:0.7;font-size:13px;margin-bottom:6px}
+footer a{color:#52c46a;font-size:13px}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-logo">
+      <svg viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="10" fill="#e8f5e9"/>
+        <path d="M12 4Q8 9 8 14Q8 19 12 20Q16 19 16 14Q16 9 12 4Z" fill="#2d8a45"/>
+        <path d="M12 10Q10 13 10 16Q10 19 12 20Q14 19 14 16Q14 13 12 10Z" fill="#52c46a"/>
+      </svg>
+    </div>
+    <div>
+      <div class="nav-title">CHANGE TechLab</div>
+      <div class="nav-sub">Rural Intelligence & GIS Solutions</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="#tools">Tools</a>
+    <a href="#notebooks">Notebooks</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">🌱 Uttarakhand · Rural Intelligence · AI-Powered</div>
+  <h1>Data-Driven Tools for<br>Rural Development</h1>
+  <p>Carbon Credits · GIS Mapping · SHG Analytics · FPO Business Planning · Climate Finance</p>
+  <div class="hero-btns">
+    <a href="https://changetechlab.github.io/Agri_monitor/" class="btn-primary">🛰️ Open Agri Monitor</a>
+    <a href="#tools" class="btn-secondary">View All Tools</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">23+</div><div class="stat-label">GitHub Projects</div></div>
+    <div class="stat"><div class="stat-num">5</div><div class="stat-label">Kaggle Notebooks</div></div>
+    <div class="stat"><div class="stat-num">13</div><div class="stat-label">Districts Covered</div></div>
+    <div class="stat"><div class="stat-num">3</div><div class="stat-label">Live Platforms</div></div>
+  </div>
+</div>
+
+<!-- LIVE TOOLS -->
+<div class="section" id="tools">
+  <div class="section-title">🛠️ Live Tools & Platforms</div>
+  <div class="section-sub">Directly usable by field officers, NGOs, and government departments</div>
+  <div class="grid">
+
+    <a href="https://changetechlab.github.io/Agri_monitor/" target="_blank">
+    <div class="card">
+      <span class="live-badge">● LIVE</span>
+      <div class="card-icon" style="background:#e8f5e9">🛰️</div>
+      <div class="card-title">Agri Monitor — Rural Intelligence Platform</div>
+      <div class="card-desc">Satellite NDVI monitoring, farmer registry, CLF/SHG dashboard, carbon tracker, GIS maps, alert system for Uttarakhand districts.</div>
+      <div class="card-tags"><span class="tag">GIS</span><span class="tag">Carbon</span><span class="tag">SHG</span><span class="tag">Satellite</span></div>
+      <div class="card-link">Open Platform</div>
+    </div>
+    </a>
+
+    <a href="https://changetechlab.github.io/Agri_monitor/carbon_calculator.html" target="_blank">
+    <div class="card">
+      <span class="live-badge">● LIVE</span>
+      <div class="card-icon" style="background:#e8f5e9">🌱</div>
+      <div class="card-title">Carbon Credit Calculator</div>
+      <div class="card-desc">Farmer-wise carbon stock estimation in Nali/Bigha/Acre/Hectare. IPCC-based formula. Instant PDF report for DPR submissions.</div>
+      <div class="card-tags"><span class="tag">Carbon</span><span class="tag">IPCC</span><span class="tag amber">Revenue Tool</span></div>
+      <div class="card-link">Open Calculator</div>
+    </div>
+    </a>
+
+    <a href="https://changetechlab.github.io/Foundation-Website-Ver-0.0/" target="_blank">
+    <div class="card">
+      <span class="live-badge">● LIVE</span>
+      <div class="card-icon" style="background:#e3f2fd">🏔️</div>
+      <div class="card-title">CHANGE Foundation Website</div>
+      <div class="card-desc">Section 8 Not-for-Profit organization website. Sustainable Himalayan Development — grants, CSR, government implementation.</div>
+      <div class="card-tags"><span class="tag blue">Foundation</span><span class="tag blue">CSR</span><span class="tag blue">NGO</span></div>
+      <div class="card-link">Visit Website</div>
+    </div>
+    </a>
+
+    <a href="https://change-techlab.onrender.com/" target="_blank">
+    <div class="card">
+      <span class="live-badge">● LIVE</span>
+      <div class="card-icon" style="background:#fff3e0">🤖</div>
+      <div class="card-title">CHANGE TechLab — AI Systems Factory</div>
+      <div class="card-desc">AI-powered platform for rural development tools. SaaS, API, and AI products for government and CSR organizations.</div>
+      <div class="card-tags"><span class="tag amber">AI</span><span class="tag amber">SaaS</span><span class="tag amber">API</span></div>
+      <div class="card-link">Open Platform</div>
+    </div>
+    </a>
+
+  </div>
+</div>
+
+<!-- KAGGLE NOTEBOOKS -->
+<div style="background:#f1f8f1;padding:48px 24px" id="notebooks">
+  <div style="max-width:1100px;margin:0 auto">
+    <div class="section-title">📊 Kaggle Data Science Portfolio</div>
+    <div class="section-sub">Public notebooks — Rural Intelligence & Carbon Analysis for Uttarakhand</div>
+    <div class="kaggle-grid">
+      <a href="https://www.kaggle.com/code/changetechlab/carbon-sequestration-analysis-uttarakhand-farmer" target="_blank">
+      <div class="nb-card">
+        <div class="nb-num">1</div>
+        <div><div class="nb-title">Carbon Sequestration Analysis</div><div class="nb-desc">Farmer-wise carbon stock · GIS map · Village dashboard</div></div>
+      </div></a>
+
+      <a href="https://www.kaggle.com/changetechlab" target="_blank">
+      <div class="nb-card">
+        <div class="nb-num">2</div>
+        <div><div class="nb-title">Agroforestry Carbon — IPCC Factors</div><div class="nb-desc">Banj Oak · Pine · Fruit Trees · IPCC Tier 1 coefficients</div></div>
+      </div></a>
+
+      <a href="https://www.kaggle.com/code/changetechlab/uttarakhand-weather-data-analysis-rainfall-trend" target="_blank">
+      <div class="nb-card">
+        <div class="nb-num">3</div>
+        <div><div class="nb-title">Uttarakhand Weather Analysis</div><div class="nb-desc">13 districts · Rainfall trends · Temperature · Monsoon</div></div>
+      </div></a>
+
+      <a href="https://www.kaggle.com/changetechlab" target="_blank">
+      <div class="nb-card">
+        <div class="nb-num">4</div>
+        <div><div class="nb-title">SHG Performance Dashboard</div><div class="nb-desc">Income distribution · Product performance · Rankings</div></div>
+      </div></a>
+
+      <a href="https://www.kaggle.com/changetechlab" target="_blank">
+      <div class="nb-card">
+        <div class="nb-num">5</div>
+        <div><div class="nb-title">GIS Village Mapping</div><div class="nb-desc">Folium · Cluster maps · Block/district visualization</div></div>
+      </div></a>
+    </div>
+    <div style="text-align:center;margin-top:20px">
+      <a href="https://www.kaggle.com/changetechlab" target="_blank" style="display:inline-block;background:var(--green);color:#fff;padding:10px 24px;border-radius:8px;font-size:14px;font-weight:600">View All Notebooks on Kaggle →</a>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<div class="section" id="services">
+  <div class="section-title">💼 Services for Government & CSR</div>
+  <div class="section-sub">CHANGE TechLab provides data analytics and GIS services to NHM, NRLM, IFAD, and CSR organizations</div>
+  <div class="services-grid">
+    <div class="svc"><div class="svc-icon">🗺️</div><div class="svc-title">GIS Village Mapping</div><div class="svc-price">District/Block level</div></div>
+    <div class="svc"><div class="svc-icon">🌱</div><div class="svc-title">Carbon Credit Reports</div><div class="svc-price">FPO / CLF baseline</div></div>
+    <div class="svc"><div class="svc-icon">📋</div><div class="svc-title">DPR Generation</div><div class="svc-price">PMFME / NRLM</div></div>
+    <div class="svc"><div class="svc-icon">📊</div><div class="svc-title">SHG Analytics</div><div class="svc-price">Performance dashboard</div></div>
+    <div class="svc"><div class="svc-icon">🛰️</div><div class="svc-title">Satellite Monitoring</div><div class="svc-price">NDVI / Crop mapping</div></div>
+    <div class="svc"><div class="svc-icon">🤖</div><div class="svc-title">AI Tools</div><div class="svc-price">Custom rural solutions</div></div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="section" id="contact">
+  <div class="contact-box">
+    <h2>CHANGE TechLab से जुड़ें</h2>
+    <p>Government departments, NGOs, CSR organizations और development agencies के लिए<br>rural intelligence tools और GIS services उपलब्ध हैं।</p>
+    <div class="contact-btns">
+      <a href="https://wa.me/919690720525" class="contact-btn wa">📱 WhatsApp करें</a>
+      <a href="mailto:changetechlab@gmail.com" class="contact-btn">✉️ Email करें</a>
+      <a href="https://github.com/changetechlab" target="_blank" class="contact-btn">💻 GitHub</a>
+      <a href="https://www.kaggle.com/changetechlab" target="_blank" class="contact-btn">📊 Kaggle</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>CHANGE TechLab — Rural Intelligence & GIS Solutions</p>
+  <p>Rudraprayag District, Uttarakhand, India</p>
+  <br>
+  <a href="https://changetechlab.github.io/Foundation-Website-Ver-0.0/">CHANGE Foundation</a> &nbsp;·&nbsp;
+  <a href="https://www.kaggle.com/changetechlab">Kaggle</a> &nbsp;·&nbsp;
+  <a href="https://github.com/changetechlab">GitHub</a>
+  <br><br>
+  <p style="font-size:11px">© 2025 CHANGE TechLab | Centre for Himalayan Agriculture and Nature Group of Environment</p>
+</footer>
+
+</body>
+</html>
